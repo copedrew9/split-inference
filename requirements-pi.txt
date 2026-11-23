@@ -1,0 +1,5 @@
+# Standard PyPI ARM build. torch reports 2.15.0+cu132, but the CUDA parts are unused on the Pi.
+torch==2.15.0
+torchvision==0.29.2
+numpy
+pyzmq
