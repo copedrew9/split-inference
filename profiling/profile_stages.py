@@ -26,7 +26,7 @@ from pathlib import Path
 
 import torch
 
-from runtime.common import build_blocks, quantize_uint8
+from runtime.common import build_blocks, quantize
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "profiling" / "results"
@@ -100,7 +100,7 @@ def main():
             if name == "head":
                 quant_ms, sent, note = 0.0, LABEL_BYTES, "label only"
             else:
-                quant_ms, _ = time_ms(quantize_uint8, y, args.warmup, args.runs)
+                quant_ms, _ = time_ms(quantize, y, args.warmup, args.runs)
                 sent, note = y.numel() + HEADER_BYTES, "uint8 tensor + 8-byte header"
             rows.append({
                 "split": k, "block": name, "median_ms": round(med, 3), "p90_ms": round(p90, 3),

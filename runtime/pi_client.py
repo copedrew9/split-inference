@@ -1,0 +1,122 @@
+import torch
+from runtime import common
+from PIL import Image
+import time
+import csv
+import io
+from pathlib import Path
+import zmq, json
+from bandits.fixed import FixedController
+import argparse
+import config
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--requests", type=int, default=200, help="images to send (default 200)")
+ap.add_argument("--k", type=int, default=2, choices=range(6), help="split for the fixed controller")
+ap.add_argument("--out", default="experiments/logs/test.csv", help="where to write the log")
+ap.add_argument("--duration", type=float, default=None, help="stop after this many seconds")
+ap.add_argument("--run-id", default="test", help="label for this run, e.g. e2_linucb_run1")
+ap.add_argument("--trace", default="none", help="bandwidth trace in use: none, stable, step_drop")
+args = ap.parse_args()
+
+
+
+FIELDS = ["t_wall", "run_id", "controller", "trace", "i", "image", "label",
+          "k", "pred", "correct", "ok", "bytes_sent",
+          "pi_ms", "server_ms", "transfer_ms", "total_ms", "bw_est_mbps"]
+
+
+def make_socket():
+    sock = zmq.Context.instance().socket(zmq.REQ)
+    sock.setsockopt(zmq.RCVTIMEO, 5000)   # without this, zmq.Again never happens
+    sock.setsockopt(zmq.LINGER, 0)        # lets a stuck socket close immediately
+    sock.connect(f"tcp://{config.LAPTOPADDR}:{config.ZMQ_PORT}")
+    return sock
+
+def keep_going(i, start):
+    if args.duration is not None:
+        return time.time() - start < args.duration
+    return i < args.requests
+
+def do_request(sock, blocks, jpeg, k):
+    
+    header, payload, pred = {"k": k}, b"", -1
+    t0 = time.perf_counter()
+    if k == 0:
+        payload = jpeg
+    else:
+        x = common.preprocess(Image.open(io.BytesIO(jpeg)))
+        mid = common.run_blocks(blocks, x, 0, k)
+        if k == 5:
+            pred = mid.argmax(dim=1).item()
+        else:
+            q, scale, lo = common.quantize(mid)
+            header.update(shape=list(q.shape), scale=scale, lo=lo)
+            payload = q.numpy().tobytes()
+    pi_ms = (time.perf_counter() - t0) * 1000
+
+    server_ms, ok = 0.0, True
+    if k < 5:
+        try:
+            sock.send_multipart([json.dumps(header).encode(), payload])
+            reply = sock.recv_json()
+            pred, server_ms = reply["pred"], reply["server_ms"]
+        except zmq.Again:
+            ok = False
+    total_ms = (time.perf_counter() - t0) * 1000
+    return pred, ok, len(payload), pi_ms, server_ms, total_ms
+
+@torch.inference_mode()
+def main():
+    blocks = common.build_blocks()
+    torch.set_num_threads(4)
+    images = common.load_stream()
+    controller = FixedController(args.k)
+    bandwidth_estimation = None
+    sock = make_socket()
+    f = open(args.out, "w", newline="")
+    writer = csv.DictWriter(f, fieldnames=FIELDS)
+    writer.writeheader()
+
+    for k in range(6):                        
+        for j in range(2):                    
+            _, ok, *_ = do_request(sock, blocks, images[j][1], k)
+            if not ok:
+                sock.close()
+                sock = make_socket()
+
+    start, i = time.time(), 0
+    try:
+        while keep_going(i, start):
+            name, jpeg, label = images[i % len(images)]
+            context = [bandwidth_estimation or 0.0, 1.0]
+            k = controller.choose(context)
+
+            pred, ok, nbytes, pi_ms, server_ms, total_ms = do_request(sock, blocks, jpeg, k)
+            if not ok:
+                sock.close()
+                sock = make_socket()
+            transfer_ms = total_ms - pi_ms - server_ms
+
+            if ok and k < 5 and transfer_ms > 0 :
+                bandwidth_estimation = nbytes * 8 / (transfer_ms * 1000)
+
+            writer.writerow({
+                "t_wall": round(time.time(), 3), "run_id": args.run_id,
+                "controller": controller.name, "trace": args.trace,
+                "i": i, "image": name, "label": label, "k": k, "pred": pred,
+                "correct": int(pred == label), "ok": int(ok), "bytes_sent": nbytes,
+                "pi_ms": round(pi_ms, 3), "server_ms": round(server_ms, 3),
+                "transfer_ms": round(transfer_ms, 3), "total_ms": round(total_ms, 3),
+                "bw_est_mbps": round(bandwidth_estimation, 3) if bandwidth_estimation else "",
+            })
+            f.flush()
+            controller.update(k, context, total_ms)
+            i += 1
+    finally:
+        f.close()
+        sock.close()
+        
+
+if __name__ == "__main__":
+    main()
