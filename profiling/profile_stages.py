@@ -25,33 +25,13 @@ import time
 from pathlib import Path
 
 import torch
-import torch.nn as nn
-from torchvision.models import ResNet18_Weights, resnet18
+
+from runtime.common import build_blocks, quantize_uint8
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "profiling" / "results"
 HEADER_BYTES = 8  # float32 scale + float32 offset sent with each uint8 tensor
 LABEL_BYTES = 8  # int64 class index when everything runs on the Pi
-
-
-def build_blocks(pretrained=True):
-    weights = ResNet18_Weights.DEFAULT if pretrained else None
-    m = resnet18(weights=weights).eval()
-    return [
-        ("stage1", nn.Sequential(m.conv1, m.bn1, m.relu, m.maxpool, m.layer1)),
-        ("stage2", m.layer2),
-        ("stage3", m.layer3),
-        ("stage4", m.layer4),
-        ("head", nn.Sequential(m.avgpool, nn.Flatten(), m.fc)),
-    ]
-
-
-def quantize_uint8(x):
-    """Per-tensor affine quantization to uint8. The runtime sends exactly this."""
-    lo, hi = x.min(), x.max()
-    scale = (hi - lo).clamp(min=1e-8) / 255.0
-    q = ((x - lo) / scale).round().clamp(0, 255).to(torch.uint8)
-    return q, scale.item(), lo.item()
 
 
 def time_ms(fn, x, warmup, runs):
