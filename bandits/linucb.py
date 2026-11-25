@@ -7,7 +7,6 @@ class LinUCBController:
         self.discounted = discounted
         self.use_context = use_context
         self.d = 2 if use_context else 1
-        self.sliding_window = sliding_window
         self.gamma = gamma
         self.n_arms = n_arms
         self.alpha = alpha
