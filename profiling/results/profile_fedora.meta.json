@@ -1,0 +1,13 @@
+{
+  "host": "fedora",
+  "machine": "x86_64",
+  "python": "3.14.8",
+  "torch": "2.15.0+cpu",
+  "threads": 8,
+  "runs": 50,
+  "warmup": 10,
+  "pretrained_weights": true,
+  "cpu_temp_start_c": 64.0,
+  "cpu_temp_end_c": 65.0,
+  "timestamp": "2026-11-25 01:13:22"
+}
