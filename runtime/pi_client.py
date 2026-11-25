@@ -8,6 +8,7 @@ import zmq, json
 from bandits.fixed import FixedController
 import argparse
 import config
+from pathlib import Path
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--requests", type=int, default=200, help="images to send (default 200)")
@@ -22,8 +23,9 @@ args = ap.parse_args()
 
 FIELDS = ["t_wall", "run_id", "controller", "trace", "i", "image", "label",
           "k", "pred", "correct", "ok", "bytes_sent",
-          "pi_ms", "server_ms", "transfer_ms", "total_ms", "bw_est_mbps"]
-
+          "pi_ms", "server_ms", "transfer_ms", "total_ms", "bw_est_mbps","cpu_temp_c", "cpu_mhz"]
+TEMP_FILE = Path("/sys/class/thermal/thermal_zone0/temp")               # millidegrees C
+FREQ_FILE = Path("/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq")  # kHz
 
 def make_socket():
     sock = zmq.Context.instance().socket(zmq.REQ)
@@ -31,6 +33,12 @@ def make_socket():
     sock.setsockopt(zmq.LINGER, 0)        # lets a stuck socket close immediately
     sock.connect(f"tcp://{config.LAPTOPADDR}:{config.ZMQ_PORT}")
     return sock
+
+def read_sys(path):
+    try:
+        return round(int(path.read_text()) / 1000, 1)
+    except (OSError, ValueError):
+        return ""
 
 def keep_going(i, start):
     if args.duration is not None:
@@ -108,6 +116,7 @@ def main():
                 "pi_ms": round(pi_ms, 3), "server_ms": round(server_ms, 3),
                 "transfer_ms": round(transfer_ms, 3), "total_ms": round(total_ms, 3),
                 "bw_est_mbps": round(bandwidth_estimation, 3) if bandwidth_estimation else "",
+                "cpu_temp_c": read_sys(TEMP_FILE), "cpu_mhz": read_sys(FREQ_FILE)
             })
             f.flush()
             controller.update(k, context, total_ms)
