@@ -1,0 +1,13 @@
+{
+  "host": "grocery-scanner",
+  "machine": "aarch64",
+  "python": "3.13.5",
+  "torch": "2.15.0+cu132",
+  "threads": 4,
+  "runs": 50,
+  "warmup": 10,
+  "pretrained_weights": true,
+  "cpu_temp_start_c": 49.05,
+  "cpu_temp_end_c": 56.75,
+  "timestamp": "2026-11-25 01:13:22"
+}
