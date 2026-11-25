@@ -4,7 +4,6 @@ from PIL import Image
 import time
 import csv
 import io
-from pathlib import Path
 import zmq, json
 from bandits.fixed import FixedController
 import argparse
@@ -69,7 +68,7 @@ def do_request(sock, blocks, jpeg, k):
 @torch.inference_mode()
 def main():
     blocks = common.build_blocks()
-    torch.set_num_threads(4)
+    torch.set_num_threads(config.TORCHTHREADS)
     images = common.load_stream()
     controller = FixedController(args.k)
     bandwidth_estimation = None
