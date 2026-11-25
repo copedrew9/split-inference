@@ -7,7 +7,7 @@
   "runs": 50,
   "warmup": 10,
   "pretrained_weights": true,
-  "cpu_temp_start_c": 54.0,
-  "cpu_temp_end_c": 55.0,
-  "timestamp": "2026-11-25 10:49:43"
+  "cpu_temp_start_c": 52.0,
+  "cpu_temp_end_c": 56.0,
+  "timestamp": "2026-11-25 10:55:47"
 }
