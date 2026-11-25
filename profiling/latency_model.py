@@ -18,6 +18,7 @@ import argparse
 import csv
 from pathlib import Path
 
+
 RESULTS = Path(__file__).resolve().parent / "results"
 
 
@@ -44,14 +45,17 @@ def main():
     quant_ms = [float(r["quant_ms"]) for r in pi]
     srv_ms = [float(r["median_ms"]) for r in srv]
     sent = [int(r["bytes_sent"]) for r in pi]
+    pi_pre = float(pi[0].get("pre_ms") or 0)
+    srv_pre = float(srv[0].get("pre_ms") or 0)
+    srv_deq = [float(r.get("dequant_ms") or 0) for r in srv]
 
     out_rows, best_by_bw = [], {}
     for bw in args.bandwidths:
         lat = []
         for k in range(n + 1):
-            t_pi = sum(pi_ms[1:k + 1]) + quant_ms[k]
-            t_net = sent[k] * 8 / (bw * 1e6) * 1000 + args.rtt_ms
-            t_srv = sum(srv_ms[k + 1:])
+            t_pi = sum(pi_ms[1:k + 1]) + quant_ms[k] + (pi_pre if k >= 1 else 0)
+            t_net = 0.0 if k == n else sent[k] * 8 / (bw * 1e6) * 1000 + args.rtt_ms
+            t_srv = sum(srv_ms[k + 1:]) + (srv_pre if k == 0 else 0) + (srv_deq[k] if 0 < k < n else 0)
             lat.append((t_pi + t_net + t_srv, t_pi, t_net, t_srv))
             out_rows.append({
                 "bandwidth_mbps": bw, "split": k, "after": names[k],

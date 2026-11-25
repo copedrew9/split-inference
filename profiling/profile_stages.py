@@ -23,10 +23,11 @@ import socket
 import statistics
 import time
 from pathlib import Path
-
+import io
+import numpy as np
+from PIL import Image
+from runtime.common import preprocess, dequantize, build_blocks, quantize
 import torch
-
-from runtime.common import build_blocks, quantize
 
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "profiling" / "results"
@@ -34,8 +35,27 @@ HEADER_BYTES = 8  # float32 scale + float32 offset sent with each uint8 tensor
 LABEL_BYTES = 8  # int64 class index when everything runs on the Pi
 
 
+
+def time_preprocess(n=50, warmup=5):
+    stream = ROOT / "experiments" / "test_stream.txt"
+    data_dir = ROOT / "data" / "imagenette2-320"
+    paths = [ln.strip() for ln in stream.read_text().splitlines() if ln.strip()][:n]
+    jpegs = [(data_dir / p).read_bytes() for p in paths]
+    for b in jpegs[:warmup]:
+        preprocess(Image.open(io.BytesIO(b)))
+    samples = []
+    for b in jpegs:
+        t0 = time.perf_counter()
+        preprocess(Image.open(io.BytesIO(b)))
+        samples.append((time.perf_counter() - t0) * 1000.0)
+    return statistics.median(samples)
+
+
+def unpack(payload, shape, scale, lo):
+    q = np.frombuffer(payload, dtype=np.uint8).reshape(shape).copy()
+    return dequantize(torch.from_numpy(q), scale, lo)
+
 def time_ms(fn, x, warmup, runs):
-    """Median and 90th-percentile wall time of fn(x), in milliseconds."""
     for _ in range(warmup):
         fn(x)
     samples = []
@@ -88,9 +108,10 @@ def main():
     raw_bytes, raw_note = raw_input_bytes()
     temp_start = cpu_temp_c()
 
+    pre_ms = time_preprocess()
     rows = [{
         "split": 0, "block": "raw input", "median_ms": 0.0, "p90_ms": 0.0, "quant_ms": 0.0,
-        "out_shape": "1x3x224x224", "bytes_fp32": x.numel() * 4, "bytes_sent": raw_bytes, "note": raw_note,
+        "out_shape": "1x3x224x224", "bytes_fp32": x.numel() * 4, "bytes_sent": raw_bytes, "pre_ms": round(pre_ms, 3), "dequant_ms": 0.0, "note": raw_note,
     }]
 
     with torch.inference_mode():
@@ -98,14 +119,17 @@ def main():
             med, p90 = time_ms(block, x, args.warmup, args.runs)
             y = block(x)
             if name == "head":
-                quant_ms, sent, note = 0.0, LABEL_BYTES, "label only"
+                deq_ms, quant_ms, sent, note = 0.0, 0.0, LABEL_BYTES, "label only"
             else:
                 quant_ms, _ = time_ms(quantize, y, args.warmup, args.runs)
+                q, scale, lo = quantize(y)
+                payload = q.numpy().tobytes()
+                deq_ms, _ = time_ms(lambda p: unpack(p, list(q.shape), scale, lo), payload, args.warmup, args.runs)
                 sent, note = y.numel() + HEADER_BYTES, "uint8 tensor + 8-byte header"
             rows.append({
                 "split": k, "block": name, "median_ms": round(med, 3), "p90_ms": round(p90, 3),
                 "quant_ms": round(quant_ms, 3), "out_shape": "x".join(map(str, y.shape)),
-                "bytes_fp32": y.numel() * 4, "bytes_sent": sent, "note": note,
+                "bytes_fp32": y.numel() * 4, "bytes_sent": sent, "pre_ms": 0.0, "dequant_ms": round(deq_ms, 3), "note": note,
             })
             x = y
 
