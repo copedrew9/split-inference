@@ -96,7 +96,7 @@ def main():
     try:
         while keep_going(i, start):
             name, jpeg, label = images[i % len(images)]
-            context = [bandwidth_estimation or 0.0, 1.0]
+            context = {"bw_mbps": bandwidth_estimation or 0.0, "cpu_mhz": read_sys(FREQ_FILE)}
             k = controller.choose(context)
 
             pred, ok, nbytes, pi_ms, server_ms, total_ms = do_request(sock, blocks, jpeg, k)
