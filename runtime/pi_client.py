@@ -68,7 +68,7 @@ def do_request(sock, blocks, jpeg, k):
 @torch.inference_mode()
 def main():
     blocks = common.build_blocks()
-    torch.set_num_threads(config.TORCHTHREADS)
+    torch.set_num_threads(config.PITORCHTHREADS)
     images = common.load_stream()
     controller = FixedController(args.k)
     bandwidth_estimation = None

@@ -15,7 +15,7 @@ def make_server_socket():
     return sock
 
 def rebuild_and_run(header_bytes, payload, blocks):
-        header = json.loads(header)
+        header = json.loads(header_bytes)
         k = header["k"]
         assert k in range(5), f"server got split {k}, expected 0-4"
         if k == 0:
@@ -30,8 +30,7 @@ def rebuild_and_run(header_bytes, payload, blocks):
 
 @torch.inference_mode()
 def main():
-    blocks = common.build_blocks()
-    torch.set_num_threads(config.TORCHTHREADS)
+    blocks = common.build_blocks(config.LAPTOPTORCHTHREADS)
     sock = make_server_socket()
     print(f"listening on {config.LAPTOPADDR}:{config.ZMQ_PORT}")
     i = 0
@@ -40,8 +39,6 @@ def main():
             header_bytes, payload = sock.recv_multipart()
             i += 1
             t0 = time.perf_counter()
-            if i % 100 == 0 :
-                print(f"Recieved request #{i}")
             try:
                 pred = rebuild_and_run(header_bytes, payload, blocks)
                 server_ms = (time.perf_counter() - t0) * 1000
@@ -51,5 +48,10 @@ def main():
                 traceback.print_exc()
                 server_ms = (time.perf_counter() - t0) * 1000
                 sock.send_json({"pred": -1, "server_ms": server_ms})
+            if i % 100 == 0 :
+                print(f"Received request #{i}")
     finally:
         sock.close()
+
+if __name__ == "__main__":
+    main()
