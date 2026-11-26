@@ -16,6 +16,7 @@ ap.add_argument("--out", default="experiments/logs/test.csv", help="where to wri
 ap.add_argument("--duration", type=float, default=None, help="stop after this many seconds")
 ap.add_argument("--run-id", default="test", help="label for this run, e.g. e2_linucb_run1")
 ap.add_argument("--trace", default="none", help="bandwidth trace in use: none, stable, step_drop")
+add_controller_args(ap)
 args = ap.parse_args()
 
 
