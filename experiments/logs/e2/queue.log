@@ -1,0 +1,80 @@
+2026-11-26 14:02:08  start e2: 39 runs, trace experiments/traces/step_drop.csv, 300 s each
+2026-11-26 14:02:08  [1/39] e2_fixed_k1_s0
+2026-11-26 14:07:13    ok: exit 0, 1768 requests logged
+2026-11-26 14:07:24  [2/39] e2_linucb_noctx_s0
+2026-11-26 14:12:29    ok: exit 0, 6894 requests logged
+2026-11-26 14:12:39  [3/39] e2_swlinucb_s0
+2026-11-26 14:17:44    ok: exit 0, 6232 requests logged
+2026-11-26 14:17:54  [4/39] e2_fixed_k5_s0
+2026-11-26 14:22:59    ok: exit 0, 4053 requests logged
+2026-11-26 14:23:09  [5/39] e2_dlinucb_noctx_s0
+2026-11-26 14:28:14    ok: exit 0, 6484 requests logged
+2026-11-26 14:28:24  [6/39] e2_fixed_k2_s0
+2026-11-26 14:33:30    ok: exit 0, 2151 requests logged
+2026-11-26 14:33:40  [7/39] e2_fixed_k3_s0
+2026-11-26 14:38:46    ok: exit 0, 2425 requests logged
+2026-11-26 14:38:56  [8/39] e2_linucb_s0
+2026-11-26 14:44:01    ok: exit 0, 7974 requests logged
+2026-11-26 14:44:11  [9/39] e2_dlinucb_s0
+2026-11-26 14:49:16    ok: exit 0, 6573 requests logged
+2026-11-26 14:49:26  [10/39] e2_fixed_k4_s0
+2026-11-26 14:54:31    ok: exit 0, 2487 requests logged
+2026-11-26 14:54:41  [11/39] e2_fixed_k0_s0
+2026-11-26 14:59:46    ok: exit 0, 7286 requests logged
+2026-11-26 14:59:56  [12/39] e2_swlinucb_noctx_s0
+2026-11-26 15:05:02    ok: exit 0, 6199 requests logged
+2026-11-26 15:05:12  [13/39] e2_formula_s0
+2026-11-26 15:10:17    ok: exit 0, 8248 requests logged
+2026-11-26 15:10:27  [14/39] e2_dlinucb_s1
+2026-11-26 15:15:32    ok: exit 0, 6556 requests logged
+2026-11-26 15:15:42  [15/39] e2_swlinucb_noctx_s1
+2026-11-26 15:20:47    ok: exit 0, 6160 requests logged
+2026-11-26 15:20:57  [16/39] e2_fixed_k0_s1
+2026-11-26 15:26:03    ok: exit 0, 7170 requests logged
+2026-11-26 15:26:13  [17/39] e2_dlinucb_noctx_s1
+2026-11-26 15:31:18    ok: exit 0, 6516 requests logged
+2026-11-26 15:31:28  [18/39] e2_fixed_k5_s1
+2026-11-26 15:36:33    ok: exit 0, 4071 requests logged
+2026-11-26 15:36:43  [19/39] e2_fixed_k3_s1
+2026-11-26 15:41:49    ok: exit 0, 2432 requests logged
+2026-11-26 15:41:59  [20/39] e2_formula_s1
+2026-11-26 15:47:04    ok: exit 0, 5553 requests logged
+2026-11-26 15:47:14  [21/39] e2_linucb_s1
+2026-11-26 15:52:19    ok: exit 0, 7854 requests logged
+2026-11-26 15:52:29  [22/39] e2_linucb_noctx_s1
+2026-11-26 15:57:34    ok: exit 0, 6479 requests logged
+2026-11-26 15:57:44  [23/39] e2_fixed_k4_s1
+2026-11-26 16:02:49    ok: exit 0, 2493 requests logged
+2026-11-26 16:03:00  [24/39] e2_fixed_k1_s1
+2026-11-26 16:08:05    ok: exit 0, 1771 requests logged
+2026-11-26 16:08:15  [25/39] e2_swlinucb_s1
+2026-11-26 16:13:20    ok: exit 0, 6255 requests logged
+2026-11-26 16:13:30  [26/39] e2_fixed_k2_s1
+2026-11-26 16:18:36    ok: exit 0, 2155 requests logged
+2026-11-26 16:18:46  [27/39] e2_swlinucb_s2
+2026-11-26 16:23:51    ok: exit 0, 6362 requests logged
+2026-11-26 16:24:01  [28/39] e2_fixed_k3_s2
+2026-11-26 16:29:06    ok: exit 0, 2427 requests logged
+2026-11-26 16:29:16  [29/39] e2_formula_s2
+2026-11-26 16:34:21    ok: exit 0, 5710 requests logged
+2026-11-26 16:34:31  [30/39] e2_swlinucb_noctx_s2
+2026-11-26 16:39:37    ok: exit 0, 6221 requests logged
+2026-11-26 16:39:47  [31/39] e2_linucb_noctx_s2
+2026-11-26 16:44:52    ok: exit 0, 7121 requests logged
+2026-11-26 16:45:02  [32/39] e2_linucb_s2
+2026-11-26 16:50:07    ok: exit 0, 7872 requests logged
+2026-11-26 16:50:17  [33/39] e2_dlinucb_s2
+2026-11-26 16:55:22    ok: exit 0, 6429 requests logged
+2026-11-26 16:55:32  [34/39] e2_fixed_k4_s2
+2026-11-26 17:00:37    ok: exit 0, 2502 requests logged
+2026-11-26 17:00:48  [35/39] e2_fixed_k2_s2
+2026-11-26 17:05:53    ok: exit 0, 2159 requests logged
+2026-11-26 17:06:03  [36/39] e2_fixed_k5_s2
+2026-11-26 17:11:08    ok: exit 0, 4060 requests logged
+2026-11-26 17:11:18  [37/39] e2_dlinucb_noctx_s2
+2026-11-26 17:16:23    ok: exit 0, 6455 requests logged
+2026-11-26 17:16:33  [38/39] e2_fixed_k1_s2
+2026-11-26 17:21:39    ok: exit 0, 1769 requests logged
+2026-11-26 17:21:49  [39/39] e2_fixed_k0_s2
+2026-11-26 17:26:54    ok: exit 0, 7299 requests logged
+2026-11-26 17:27:04  finished e2

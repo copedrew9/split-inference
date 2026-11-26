@@ -1,0 +1,31 @@
+2026-11-26 13:29:43  start e1: 13 runs, trace experiments/traces/stable.csv, 120 s each
+2026-11-26 13:29:43  [1/13] e1_fixed_k1_s0
+2026-11-26 13:29:43    FAILED: exit 1, 0 requests logged
+2026-11-26 13:30:06  start e1: 13 runs, trace experiments/traces/stable.csv, 120 s each
+2026-11-26 13:30:06  [1/13] e1_fixed_k1_s0
+2026-11-26 13:32:11    ok: exit 0, 1618 requests logged
+2026-11-26 13:32:21  [2/13] e1_linucb_noctx_s0
+2026-11-26 13:34:26    ok: exit 0, 5767 requests logged
+2026-11-26 13:34:36  [3/13] e1_swlinucb_s0
+2026-11-26 13:36:41    ok: exit 0, 4284 requests logged
+2026-11-26 13:36:51  [4/13] e1_fixed_k5_s0
+2026-11-26 13:38:56    ok: exit 0, 1629 requests logged
+2026-11-26 13:39:06  [5/13] e1_dlinucb_noctx_s0
+2026-11-26 13:41:12    ok: exit 0, 4519 requests logged
+2026-11-26 13:41:22  [6/13] e1_fixed_k2_s0
+2026-11-26 13:43:27    ok: exit 0, 1831 requests logged
+2026-11-26 13:43:37  [7/13] e1_fixed_k3_s0
+2026-11-26 13:45:42    ok: exit 0, 1809 requests logged
+2026-11-26 13:45:52  [8/13] e1_linucb_s0
+2026-11-26 13:47:57    ok: exit 0, 5578 requests logged
+2026-11-26 13:48:07  [9/13] e1_dlinucb_s0
+2026-11-26 13:50:12    ok: exit 0, 4539 requests logged
+2026-11-26 13:50:22  [10/13] e1_fixed_k4_s0
+2026-11-26 13:52:28    ok: exit 0, 1531 requests logged
+2026-11-26 13:52:38  [11/13] e1_fixed_k0_s0
+2026-11-26 13:54:43    ok: exit 0, 5779 requests logged
+2026-11-26 13:54:53  [12/13] e1_swlinucb_noctx_s0
+2026-11-26 13:56:58    ok: exit 0, 4425 requests logged
+2026-11-26 13:57:08  [13/13] e1_formula_s0
+2026-11-26 13:59:13    ok: exit 0, 4532 requests logged
+2026-11-26 13:59:23  finished e1

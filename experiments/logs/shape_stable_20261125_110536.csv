@@ -1,0 +1,3 @@
+t_wall,t_rel_s,event,mbps,iface,trace
+1795622736.242,0.012,set,50,eth0,stable
+1795622800.540,64.310,clear,,eth0,stable

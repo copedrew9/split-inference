@@ -1,0 +1,4 @@
+t_wall,t_rel_s,event,mbps,iface,trace
+1795724458.028,0.015,set,50,eth0,step_drop
+1795724578.028,120.014,set,2,eth0,step_drop
+1795724763.237,305.223,clear,,eth0,step_drop
