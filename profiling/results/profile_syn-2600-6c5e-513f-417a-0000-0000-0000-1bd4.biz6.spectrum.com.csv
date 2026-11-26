@@ -1,7 +1,0 @@
-split,block,median_ms,p90_ms,quant_ms,out_shape,bytes_fp32,bytes_sent,pre_ms,dequant_ms,note
-0,raw input,0.0,0.0,0.0,1x3x224x224,602112,24150,1.652,0.0,median JPEG from test stream
-1,stage1,3.294,3.673,0.067,1x64x56x56,802816,200712,0.0,0.038,uint8 tensor + 8-byte header
-2,stage2,1.916,2.144,0.063,1x128x28x28,401408,100360,0.0,0.026,uint8 tensor + 8-byte header
-3,stage3,1.984,2.219,0.058,1x256x14x14,200704,50184,0.0,0.023,uint8 tensor + 8-byte header
-4,stage4,3.648,4.61,0.048,1x512x7x7,100352,25096,0.0,0.019,uint8 tensor + 8-byte header
-5,head,0.08,0.105,0.0,1x1000,4000,8,0.0,0.0,label only

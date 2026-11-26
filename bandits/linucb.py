@@ -41,7 +41,7 @@ class LinUCBController:
         latency_ms = min(latency_ms, 500.0) 
         if self.discounted:
             for a in range(self.n_arms):
-                self.A[a] = self.gamma * self.A[a] + (1 - self.gamma) * self.lam * np.eye(2)
+                self.A[a] = self.gamma * self.A[a] + (1 - self.gamma) * self.lam * np.eye(self.d)
                 self.b[a] = self.b[a]*self.gamma
         x = self.features(context)
         r = -latency_ms / 100

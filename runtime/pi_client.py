@@ -5,14 +5,13 @@ import time
 import csv
 import io
 import zmq, json
-from bandits.fixed import FixedController
+from bandits.registry import add_controller_args, make_controller
 import argparse
 import config
 from pathlib import Path
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--requests", type=int, default=200, help="images to send (default 200)")
-ap.add_argument("--k", type=int, default=2, choices=range(6), help="split for the fixed controller")
 ap.add_argument("--out", default="experiments/logs/test.csv", help="where to write the log")
 ap.add_argument("--duration", type=float, default=None, help="stop after this many seconds")
 ap.add_argument("--run-id", default="test", help="label for this run, e.g. e2_linucb_run1")
@@ -78,7 +77,7 @@ def main():
     blocks = common.build_blocks()
     torch.set_num_threads(config.PITORCHTHREADS)
     images = common.load_stream()
-    controller = FixedController(args.k)
+    controller = make_controller(args)
     bandwidth_estimation = None
     sock = make_socket()
     f = open(args.out, "w", newline="")
