@@ -27,4 +27,5 @@ EXPERIMENTS = {
     "e1": dict(trace="experiments/traces/stable.csv", duration=120),
     # The drop: 50 -> low Mbit/s at 120 s, 3 minutes to recover.
     "e2": dict(trace="experiments/traces/step_drop.csv", duration=300),
+    "e3": dict(trace="experiments/traces/step_drop.csv", duration=300),
 }
