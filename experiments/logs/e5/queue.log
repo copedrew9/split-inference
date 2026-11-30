@@ -1,0 +1,60 @@
+2026-11-30 04:10:24  start e5: 9 runs, trace experiments/traces/flat_device.csv, load experiments/traces/load_off.csv, 240 s each
+2026-11-30 04:10:24  [1/9] e5_dlinucb_s0
+2026-11-30 04:14:35    ok: exit 0, 2274 requests logged
+2026-11-30 04:15:20  [2/9] e5_linucb_dev_s0
+2026-11-30 04:19:31    ok: exit 0, 2009 requests logged
+2026-11-30 04:20:16  [3/9] e5_fixed_k5_s0
+2026-11-30 04:24:27    ok: exit 0, 2314 requests logged
+2026-11-30 04:25:12  [4/9] e5_formula_dev_s0
+2026-11-30 04:29:22    ok: exit 0, 2027 requests logged
+2026-11-30 04:30:07  [5/9] e5_linucb_s0
+2026-11-30 04:34:18    ok: exit 0, 2009 requests logged
+2026-11-30 04:35:03  [6/9] e5_formula_s0
+2026-11-30 04:39:13    ok: exit 0, 2283 requests logged
+2026-11-30 04:39:58  [7/9] e5_fixed_k0_s0
+2026-11-30 04:44:08    ok: exit 0, 2031 requests logged
+2026-11-30 04:44:53  [8/9] e5_swlinucb_s0
+2026-11-30 04:49:04    ok: exit 0, 2200 requests logged
+2026-11-30 04:49:49  [9/9] e5_thermal_s0
+2026-11-30 04:54:00    ok: exit 0, 2010 requests logged
+2026-11-30 04:54:45  finished e5
+2026-11-30 05:38:47  start e5: 9 runs, trace experiments/traces/flat_device.csv, load experiments/traces/load_off.csv, 240 s each
+2026-11-30 05:38:47  [1/9] e5_linucb_dev_s1
+2026-11-30 05:42:57    ok: exit 0, 2011 requests logged
+2026-11-30 05:43:42  [2/9] e5_thermal_s1
+2026-11-30 05:47:52    ok: exit 0, 2013 requests logged
+2026-11-30 05:48:37  [3/9] e5_dlinucb_s1
+2026-11-30 05:52:48    ok: exit 0, 2301 requests logged
+2026-11-30 05:53:33  [4/9] e5_linucb_s1
+2026-11-30 05:57:43    ok: exit 0, 2011 requests logged
+2026-11-30 05:58:28  [5/9] e5_formula_dev_s1
+2026-11-30 06:02:39    ok: exit 0, 2029 requests logged
+2026-11-30 06:03:24  [6/9] e5_fixed_k0_s1
+2026-11-30 06:07:34    ok: exit 0, 2035 requests logged
+2026-11-30 06:08:19  [7/9] e5_swlinucb_s1
+2026-11-30 06:12:30    ok: exit 0, 2212 requests logged
+2026-11-30 06:13:15  [8/9] e5_fixed_k5_s1
+2026-11-30 06:17:25    ok: exit 0, 2311 requests logged
+2026-11-30 06:18:10  [9/9] e5_formula_s1
+2026-11-30 06:22:22    ok: exit 0, 2296 requests logged
+2026-11-30 06:23:07  finished e5
+2026-11-30 07:07:09  start e5: 9 runs, trace experiments/traces/flat_device.csv, load experiments/traces/load_off.csv, 240 s each
+2026-11-30 07:07:09  [1/9] e5_formula_dev_s2
+2026-11-30 07:11:19    ok: exit 0, 2035 requests logged
+2026-11-30 07:12:04  [2/9] e5_thermal_s2
+2026-11-30 07:16:15    ok: exit 0, 2013 requests logged
+2026-11-30 07:17:00  [3/9] e5_linucb_s2
+2026-11-30 07:21:10    ok: exit 0, 2009 requests logged
+2026-11-30 07:21:55  [4/9] e5_linucb_dev_s2
+2026-11-30 07:26:05    ok: exit 0, 2011 requests logged
+2026-11-30 07:26:51  [5/9] e5_dlinucb_s2
+2026-11-30 07:31:01    ok: exit 0, 2315 requests logged
+2026-11-30 07:31:47  [6/9] e5_formula_s2
+2026-11-30 07:35:57    ok: exit 0, 2304 requests logged
+2026-11-30 07:36:42  [7/9] e5_swlinucb_s2
+2026-11-30 07:40:52    ok: exit 0, 2152 requests logged
+2026-11-30 07:41:37  [8/9] e5_fixed_k5_s2
+2026-11-30 07:45:48    ok: exit 0, 2286 requests logged
+2026-11-30 07:46:33  [9/9] e5_fixed_k0_s2
+2026-11-30 07:50:43    ok: exit 0, 2040 requests logged
+2026-11-30 07:51:28  finished e5

@@ -1,0 +1,3 @@
+t_wall,t_rel_s,event,mbps,iface,trace
+1796038081.288,0.013,set,2.16,eth0,flat_device
+1796038329.806,248.532,clear,,eth0,flat_device

@@ -1,0 +1,108 @@
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_dlinucb_s0.csv
+  t =    0.01 s   4 busy cores
+  t =  120.01 s   0 busy cores
+  t =  250.57 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_linucb_dev_s0.csv
+  t =    0.01 s   4 busy cores
+  t =  120.00 s   0 busy cores
+  t =  250.86 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_fixed_k5_s0.csv
+  t =    0.01 s   4 busy cores
+  t =  120.02 s   0 busy cores
+  t =  250.72 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_formula_dev_s0.csv
+  t =    0.01 s   4 busy cores
+  t =  120.00 s   0 busy cores
+  t =  250.14 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_linucb_s0.csv
+  t =    0.01 s   4 busy cores
+  t =  120.01 s   0 busy cores
+  t =  250.70 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_formula_s0.csv
+  t =    0.01 s   4 busy cores
+  t =  120.01 s   0 busy cores
+  t =  249.88 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_fixed_k0_s0.csv
+  t =    0.01 s   4 busy cores
+  t =  120.00 s   0 busy cores
+  t =  250.48 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_swlinucb_s0.csv
+  t =    0.01 s   4 busy cores
+  t =  120.01 s   0 busy cores
+  t =  250.75 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_thermal_s0.csv
+  t =    0.02 s   4 busy cores
+  t =  120.00 s   0 busy cores
+  t =  250.41 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_linucb_dev_s1.csv
+  t =    0.01 s   4 busy cores
+  t =  120.00 s   0 busy cores
+  t =  250.27 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_thermal_s1.csv
+  t =    0.01 s   4 busy cores
+  t =  120.01 s   0 busy cores
+  t =  249.79 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_dlinucb_s1.csv
+  t =    0.01 s   4 busy cores
+  t =  120.01 s   0 busy cores
+  t =  250.73 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_linucb_s1.csv
+  t =    0.01 s   4 busy cores
+  t =  120.00 s   0 busy cores
+  t =  250.24 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_formula_dev_s1.csv
+  t =    0.01 s   4 busy cores
+  t =  120.01 s   0 busy cores
+  t =  250.43 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_fixed_k0_s1.csv
+  t =    0.01 s   4 busy cores
+  t =  120.00 s   0 busy cores
+  t =  250.29 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_swlinucb_s1.csv
+  t =    0.01 s   4 busy cores
+  t =  120.00 s   0 busy cores
+  t =  250.32 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_fixed_k5_s1.csv
+  t =    0.01 s   4 busy cores
+  t =  120.02 s   0 busy cores
+  t =  250.58 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_formula_s1.csv
+  t =    0.01 s   4 busy cores
+  t =  120.01 s   0 busy cores
+  t =  251.44 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_formula_dev_s2.csv
+  t =    0.01 s   4 busy cores
+  t =  120.00 s   0 busy cores
+  t =  249.95 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_thermal_s2.csv
+  t =    0.01 s   4 busy cores
+  t =  120.00 s   0 busy cores
+  t =  250.38 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_linucb_s2.csv
+  t =    0.01 s   4 busy cores
+  t =  120.00 s   0 busy cores
+  t =  250.05 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_linucb_dev_s2.csv
+  t =    0.01 s   4 busy cores
+  t =  120.01 s   0 busy cores
+  t =  250.49 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_dlinucb_s2.csv
+  t =    0.01 s   4 busy cores
+  t =  120.01 s   0 busy cores
+  t =  250.87 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_formula_s2.csv
+  t =    0.01 s   4 busy cores
+  t =  120.02 s   0 busy cores
+  t =  250.20 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_swlinucb_s2.csv
+  t =    0.01 s   4 busy cores
+  t =  120.00 s   0 busy cores
+  t =  250.28 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_fixed_k5_s2.csv
+  t =    0.01 s   4 busy cores
+  t =  120.02 s   0 busy cores
+  t =  250.50 s   load removed
+Load from experiments/traces/load_off.csv on 4 cores; logging to /home/drewcope/split-inference/experiments/logs/e5/load_fixed_k0_s2.csv
+  t =    0.01 s   4 busy cores
+  t =  120.01 s   0 busy cores
+  t =  249.69 s   load removed

@@ -1,0 +1,27 @@
+2026-11-30 01:36:20  === overnight start ===
+2026-11-30 01:36:20  Smoke test of the new controllers (~1 min)
+2026-11-30 01:37:10  Smoke test: failed
+2026-11-30 01:37:10  E4/E5 will be SKIPPED (smoke: failed, calibration: skipped). E3 still runs.
+2026-11-30 01:37:10  E3 starting
+2026-11-30 01:37:10  E3 queue stopped early; see experiments/logs/e3/queue.log
+2026-11-30 01:37:10  E3 done
+2026-11-30 01:37:10  === overnight end ===
+2026-11-30 01:42:21  === overnight start ===
+2026-11-30 01:42:21  Smoke test of the new controllers (~1 min)
+2026-11-30 01:47:28  === overnight start ===
+2026-11-30 01:47:28  Smoke test of the new controllers (~1 min)
+2026-11-30 01:47:59  === overnight start ===
+2026-11-30 01:47:59  Smoke test of the new controllers (~1 min)
+2026-11-30 01:48:49  Smoke test: ok
+2026-11-30 01:48:49  Calibrating the load (~2.5 min)
+2026-11-30 01:50:48  Calibration: GO
+2026-11-30 01:50:48  Smoke test and calibration passed. Safe to leave it now.
+2026-11-30 01:50:48  E3 starting
+2026-11-30 03:26:21  E3 done
+2026-11-30 03:26:21  e4 seed 0 starting
+2026-11-30 04:10:24  e5 seed 0 starting
+2026-11-30 04:54:45  e4 seed 1 starting
+2026-11-30 05:38:47  e5 seed 1 starting
+2026-11-30 06:23:07  e4 seed 2 starting
+2026-11-30 07:07:09  e5 seed 2 starting
+2026-11-30 07:51:28  === overnight end ===
