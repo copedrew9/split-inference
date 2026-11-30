@@ -1,4 +1,4 @@
-### E2: 50 → 2 Mbit/s at 120 s (oracle: split 0 at 19.9 ms, then split 5 at 73.6 ms)
+### E2: bandwidth dropped from 50 to 2 Mbit/s (oracle from fixed splits 0, 1, 2, 3, 4, 5: split 0 at 19.9 ms, then split 5 at 73.6 ms)
 
 | Controller | Before: ms | Before: on best | After: ms | After: on best | Recovery (requests) | Recovery (s) | Regret after (s) | Accuracy |
 |---|---|---|---|---|---|---|---|---|
@@ -15,3 +15,5 @@
 | linucb_noctx | 21.1 ± 1.3 | 1.00 ± 0.00 | 125.9 ± 0.3 | 0.00 ± 0.00 | never | never | 76.2 ± 0.3 | 0.766 ± 0.000 |
 | dlinucb_noctx | 25.7 ± 0.2 | 0.89 ± 0.00 | 89.4 ± 0.2 | 0.89 ± 0.00 | 150 ± 9 | 17.5 ± 0.8 | 32.3 ± 0.3 | 0.766 ± 0.000 |
 | swlinucb_noctx | 26.3 ± 0.2 | 0.89 ± 0.00 | 92.5 ± 0.0 | 0.90 ± 0.00 | 37 ± 2 | 5.9 ± 0.2 | 37.2 ± 0.0 | 0.765 ± 0.000 |
+
+Still on split 5 in the last 30 s of the before phase (where split 5 is not best): formula 2/3, linucb 0/3, dlinucb 0/3, swlinucb 0/3, linucb_noctx 0/3, dlinucb_noctx 0/3, swlinucb_noctx 0/3

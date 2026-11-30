@@ -6,6 +6,7 @@ import csv
 import io
 import zmq, json
 from bandits.registry import add_controller_args, make_controller
+from bandits.device import ComputeMonitor
 import argparse
 import config
 from pathlib import Path
@@ -23,7 +24,7 @@ args = ap.parse_args()
 
 FIELDS = ["t_wall", "run_id", "controller", "trace", "i", "image", "label",
           "k", "pred", "correct", "ok", "bytes_sent",
-          "pi_ms", "server_ms", "transfer_ms", "total_ms", "bw_est_mbps","cpu_temp_c", "cpu_mhz"]
+          "pi_ms", "server_ms", "transfer_ms", "total_ms", "bw_est_mbps","cpu_temp_c", "cpu_mhz", "slowdown"]
 TEMP_FILE = Path("/sys/class/thermal/thermal_zone0/temp")               # millidegrees C
 FREQ_FILE = Path("/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq")  # kHz
 
@@ -73,12 +74,17 @@ def do_request(sock, blocks, jpeg, k):
     total_ms = (time.perf_counter() - t0) * 1000
     return pred, ok, len(payload), pi_ms, server_ms, total_ms
 
+def read_temp_c():
+    with open(TEMP_FILE) as f:
+        return int(f.read()) / 1000
+
 @torch.inference_mode()
 def main():
     blocks = common.build_blocks()
     torch.set_num_threads(config.PITORCHTHREADS)
     images = common.load_stream()
     controller = make_controller(args)
+    monitor = ComputeMonitor(server_host=args.server_host)
     bandwidth_estimation = None
     sock = make_socket()
     f = open(args.out, "w", newline="")
@@ -96,10 +102,12 @@ def main():
     try:
         while keep_going(i, start):
             name, jpeg, label = images[i % len(images)]
-            context = {"bw_mbps": bandwidth_estimation or 0.0, "cpu_mhz": read_sys(FREQ_FILE)}
+            cpu_temp = read_temp_c()
+            context = {"bw_mbps": bandwidth_estimation or 0.0, "cpu_mhz": read_sys(FREQ_FILE), "slowdown": monitor.slowdown, "temp_c": cpu_temp}
             k = controller.choose(context)
 
             pred, ok, nbytes, pi_ms, server_ms, total_ms = do_request(sock, blocks, jpeg, k)
+            monitor.update(k, pi_ms, ok)
             if not ok:
                 sock.close()
                 sock = make_socket()
@@ -116,7 +124,7 @@ def main():
                 "pi_ms": round(pi_ms, 3), "server_ms": round(server_ms, 3),
                 "transfer_ms": round(transfer_ms, 3), "total_ms": round(total_ms, 3),
                 "bw_est_mbps": round(bandwidth_estimation, 3) if bandwidth_estimation else "",
-                "cpu_temp_c": read_sys(TEMP_FILE), "cpu_mhz": read_sys(FREQ_FILE)
+                "cpu_temp_c": cpu_temp, "cpu_mhz": read_sys(FREQ_FILE), "slowdown": context["slowdown"]
             })
             f.flush()
             controller.update(k, context, total_ms)

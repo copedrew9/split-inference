@@ -10,6 +10,12 @@ Runs on either machine, from the repo root, in a minute or two:
     python -m experiments.simulate --experiment e1 --runs 3            # stable: tune here
     python -m experiments.simulate --experiment e1 --runs 3 --alpha 0.1
     python -m experiments.simulate --experiment e2 --runs 3            # the drop: preview E2
+    python -m experiments.simulate --experiment e4 --runs 3            # compute drift (load on)
+
+For experiments with a load trace (E4, E5) the Pi's compute is multiplied by
+a made-up slowdown (--load-slowdown at 4 busy cores, linear in between) and
+the temperature follows a made-up first-order model. Both exist only to
+exercise the controllers' code paths; the Pi runs measure the real effect.
 
 It's a preview, not a result: the noise is made up and the model is a
 simplification. Report Pi measurements, not these numbers.
@@ -22,8 +28,10 @@ from pathlib import Path
 import numpy as np
 
 from analysis import metrics
+from bandits.device import ComputeMonitor
 from bandits.registry import add_controller_args, make_controller
-from experiments.configs import ALPHA, EXPERIMENTS, GAMMA, WINDOW, lineup
+from experiments.configs import ALPHA, EXPERIMENTS, GAMMA, WINDOW, experiment_lineup
+from experiments.load import load_trace as load_cpu_trace
 from experiments.shape import load_trace
 from profiling.model import LatencyModel
 
@@ -47,21 +55,33 @@ def controller_args(flags, seed, server_host):
     return args
 
 
-def simulate_run(ctrl, model, trace, duration, noise, rng):
+def simulate_run(ctrl, model, trace, duration, noise, rng, load=None, load_slowdown=2.0, cores=4):
     """One run. Returns a list of per-request dicts."""
     rows, t, bw_est, i = [], 0.0, None, 0
+    monitor = ComputeMonitor(model=model)
+    load = load or [(0.0, 0)]
+    temp = 56.0 + 3.0 * rate_at(load, 0.0)                     # made-up thermal model (see docstring)
     while t < duration:
         bw = rate_at(trace, t)
-        context = {"bw_mbps": bw_est, "cpu_mhz": None}
+        busy = rate_at(load, t)
+        slow = 1.0 + (load_slowdown - 1.0) * busy / cores
+        context = {"bw_mbps": bw_est, "cpu_mhz": None, "slowdown": monitor.slowdown, "temp_c": temp}
         k = ctrl.choose(context)
         pi_ms, net_ms, srv_ms = (v * float(np.exp(noise * rng.standard_normal())) for v in model.parts(k, bw))
+        pi_ms *= slow
         total = pi_ms + net_ms + srv_ms
         if k < model.n and net_ms > 0:
             bw_est = model.sent[k] * 8 / (net_ms * 1000)       # same estimate pi_client makes
+        monitor.update(k, pi_ms)
         ctrl.update(k, context, total)
-        best_k, best_ms = model.best(bw)
-        rows.append(dict(i=i, t_s=t, bw_mbps=bw, k=k, total_ms=total, oracle_k=best_k, oracle_ms=best_ms))
-        t += total / 1000.0
+        preds = [model.parts(j, bw) for j in range(model.n + 1)]
+        totals = [a * slow + b + c for a, b, c in preds]
+        best_k = int(np.argmin(totals))
+        rows.append(dict(i=i, t_s=t, bw_mbps=bw, busy=busy, temp_c=temp, k=k, total_ms=total,
+                         oracle_k=best_k, oracle_ms=totals[best_k]))
+        dt = total / 1000.0
+        temp += (56.0 + 3.0 * busy - temp) * min(1.0, dt / 40.0)
+        t += dt
         i += 1
     return rows
 
@@ -100,6 +120,8 @@ def main():
     ap.add_argument("--duration", type=float, default=None, help="simulated seconds (default: the experiment's)")
     ap.add_argument("--trace", default=None, help="override the experiment's trace file")
     ap.add_argument("--noise", type=float, default=0.05, help="multiplicative noise per part (default 0.05 = 5%%)")
+    ap.add_argument("--load-slowdown", type=float, default=2.0,
+                    help="assumed Pi slowdown with every core busy (default 2.0; a guess, not a measurement)")
     ap.add_argument("--alpha", type=float, default=ALPHA)
     ap.add_argument("--gamma", type=float, default=GAMMA)
     ap.add_argument("--window", type=int, default=WINDOW)
@@ -112,11 +134,13 @@ def main():
     exp = EXPERIMENTS[args.experiment]
     trace_path = args.trace or exp["trace"]
     trace = load_trace(trace_path)
+    load = load_cpu_trace(exp["load"]) if exp.get("load") else None
     duration = args.duration or exp["duration"]
-    drop_t = trace[1][0] if len(trace) > 1 else None
+    drop_t = trace[1][0] if len(trace) > 1 else (load[1][0] if load and len(load) > 1 else None)
     model = LatencyModel.from_results(server_host=args.server_host)
 
-    configs = lineup(args.alpha, args.gamma, args.window, include_noctx=not args.no_noctx)
+    configs = experiment_lineup(args.experiment, args.alpha, args.gamma, args.window,
+                                include_noctx=not args.no_noctx)
     if args.only:
         wanted = set(args.only.split(","))
         configs = [c for c in configs if c[0] in wanted]
@@ -125,8 +149,10 @@ def main():
     if out_dir:
         out_dir.mkdir(parents=True, exist_ok=True)
 
-    print(f"{args.experiment}: {trace_path}, {duration:g} s, {args.runs} runs each, noise {args.noise:.0%}"
-          + (f", change at {drop_t:g} s" if drop_t is not None else ""))
+    print(f"{args.experiment}: {trace_path}" + (f" + load {exp['load']}" if load else "")
+          + f", {duration:g} s, {args.runs} runs each, noise {args.noise:.0%}"
+          + (f", change at {drop_t:g} s" if drop_t is not None else "")
+          + (f", assumed slowdown {args.load_slowdown:g}x at full load" if load else ""))
     print(f"alpha {args.alpha}, gamma {args.gamma}, window {args.window}\n")
 
     results = {}
@@ -134,7 +160,8 @@ def main():
         per_seed = []
         for seed in range(args.runs):
             ctrl = make_controller(controller_args(flags, seed, args.server_host), model=model)
-            rows = simulate_run(ctrl, model, trace, duration, args.noise, np.random.default_rng(1000 + seed))
+            rows = simulate_run(ctrl, model, trace, duration, args.noise, np.random.default_rng(1000 + seed),
+                                load=load, load_slowdown=args.load_slowdown)
             per_seed.append(summarize(rows, drop_t))
             if out_dir:
                 with open(out_dir / f"{name}_s{seed}.csv", "w", newline="") as f:
