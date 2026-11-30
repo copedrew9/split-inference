@@ -4,9 +4,11 @@ From the repo root (laptop, needs pandas and matplotlib):
 
     python -m analysis.analyze
 
-Reads experiments/logs/e1, e2 and e3 (whichever exist), writes to analysis/out/:
+Reads experiments/logs/e1, e2, e2b and e3 (whichever exist; e2b is a second
+session on the E2 trace), writes to analysis/out/:
     results_summary.md       one row per controller across all experiments (the slide table)
     results_e2.csv / .md     E2 (50 -> 2 Mbit/s) per-controller metrics, mean ± sd over seeds
+    results_e2b.csv / .md    E2 repeat, same columns (tables only)
     results_e3.csv / .md     E3 (2 -> 50 Mbit/s), same columns
     results_e1.csv / .md     E1 (stable) per-controller metrics
     per_run_e2.csv, per_run_e3.csv
@@ -17,7 +19,9 @@ Reads experiments/logs/e1, e2 and e3 (whichever exist), writes to analysis/out/:
 The oracle is built from the fixed-split runs in the same experiment: in each
 phase (before and after the change) it is the fixed split with the lowest mean
 latency. The change time and both rates are read from each run's shape log,
-not assumed, so the same code handles a drop or a rise.
+not assumed, so the same code handles a drop or a rise; a warning is printed
+if an experiment's bandwidth moved the wrong way. Runs with more than 1% failed
+requests are left out, with a warning.
 """
 import argparse
 import re
@@ -64,6 +68,19 @@ def load_runs(exp_dir):
         rates = tuple(float(v) for v in sets["mbps"].iloc[:2])
         runs.append(dict(config=m["config"], seed=int(m["seed"]), df=df, drop_wall=drop_wall, rates=rates))
     return runs
+
+
+def drop_broken(runs, name, max_fail=0.01):
+    """Leave out runs where more than `max_fail` of the requests failed (server down, cable out)."""
+    keep = []
+    for r in runs:
+        share = float((r["df"]["ok"] != 1).mean())
+        if share > max_fail:
+            print(f"WARNING {name}: leaving out {r['config']}_s{r['seed']} "
+                  f"({share:.0%} of {len(r['df'])} requests failed)")
+        else:
+            keep.append(r)
+    return keep
 
 
 def describe_change(runs):
@@ -473,6 +490,9 @@ TITLES = {
                on_best="Forgetting keeps exploring even when nothing has changed; without context, "
                        "plain LinUCB never finds the new best split"),
 }
+# Which way each experiment's bandwidth should move, to catch a run on the wrong trace.
+EXPECTED = {"e2": "drop", "e2b": "drop", "e3": "rise"}
+NAMES = {"e2": "E2", "e2b": "E2 repeat", "e3": "E3"}
 FIGS = {"e2": ("fig1_latency_around_drop.png", "fig2_recovery.png", "fig3_on_best_split.png"),
         "e3": ("fig5_e3_latency_around_rise.png", "fig6_e3_recovery.png", "fig7_e3_on_best_split.png")}
 CHANGE_COLS = [("before_ms", "Before: ms"), ("before_on_best", "Before: on best"),
@@ -482,9 +502,12 @@ CHANGE_COLS = [("before_ms", "Before: ms"), ("before_on_best", "Before: on best"
 CHANGE_FMTS = [".1f", ".2f", ".1f", ".2f", ".0f", ".1f", ".1f", ".3f"]
 
 
-def analyze_change(name, runs, out):
+def analyze_change(name, runs, out, figures=True):
     """Tables and figures for one experiment with a bandwidth change. Returns its summary."""
     change = describe_change(runs)
+    if EXPECTED.get(name) and EXPECTED[name] != change["noun"]:
+        print(f"WARNING {name}: bandwidth {change['text']}, but {name} should be a {EXPECTED[name]}. "
+              f"Check its trace in experiments/configs.py; these runs used the wrong one.")
     oracle, fixed = build_oracle(runs)
     per_run = change_metrics(runs, oracle)
     summary = summarize(per_run, config_order(set(per_run["config"])))
@@ -497,7 +520,7 @@ def analyze_change(name, runs, out):
     print(f"Oracle: split {oracle['before_k']} before ({oracle['before_ms']:.1f} ms), "
           f"split {oracle['after_k']} after ({oracle['after_ms']:.1f} ms)\n")
     md = to_markdown(summary, CHANGE_COLS, CHANGE_FMTS,
-                     f"{name.upper()}: bandwidth {change['text']} (oracle from fixed splits {ks}: split "
+                     f"{NAMES.get(name, name.upper())}: bandwidth {change['text']} (oracle from fixed splits {ks}: split "
                      f"{oracle['before_k']} at {oracle['before_ms']:.1f} ms, then split {oracle['after_k']} "
                      f"at {oracle['after_ms']:.1f} ms)")
     stuck, phase = stuck_on_5(runs, oracle, [c for c in CTX + NOCTX if c in set(per_run["config"])])
@@ -507,6 +530,8 @@ def analyze_change(name, runs, out):
     (out / f"results_{name}.md").write_text(md)
     print(md)
 
+    if not figures:
+        return dict(change=change, oracle=oracle, per_run=per_run, summary=summary)
     titles = TITLES.get(name, {})
     ctx_configs = panels_for(runs)[0][1]
     f_lat, f_rec, f_best = FIGS.get(name, (f"{name}_latency.png", f"{name}_recovery.png", f"{name}_on_best.png"))
@@ -537,9 +562,10 @@ def summary_table(results, e1_summary):
     if e1_summary is not None:
         cols.append("E1 mean ms")
     for name, r in results.items():
-        cols += [f"{name.upper()} recovery (req)", f"{name.upper()} regret after (s)"]
+        label = NAMES.get(name, name.upper())
+        cols += [f"{label} recovery (req)", f"{label} regret after (s)"]
     lines = ["### Summary across experiments", ""]
-    lines += [f"{name.upper()}: bandwidth {r['change']['text']}" for name, r in results.items()]
+    lines += [f"{NAMES.get(name, name.upper())}: bandwidth {r['change']['text']}  " for name, r in results.items()]
     lines += ["", "| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
     for c in configs:
         cells = [display(c).replace("  ", " ")]
@@ -562,15 +588,16 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
 
     results = {}
-    for name in ("e2", "e3"):
-        runs = load_runs(Path(args.logs) / name)
+    for name in ("e2", "e2b", "e3"):
+        runs = drop_broken(load_runs(Path(args.logs) / name), name)
         if not runs:
             print(f"No {name} logs in {args.logs}; skipping.")
             continue
-        results[name] = analyze_change(name, runs, out)
+        # e2b is a second session of E2 (same trace): tables only, the E2 figures stand for both.
+        results[name] = analyze_change(name, runs, out, figures=(name != "e2b"))
 
     sum1 = None
-    e1 = load_runs(Path(args.logs) / "e1")
+    e1 = drop_broken(load_runs(Path(args.logs) / "e1"), "e1")
     if e1:
         oracle1, _ = build_oracle(e1)
         per_run1 = e1_metrics(e1, oracle1)

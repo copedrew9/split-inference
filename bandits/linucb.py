@@ -19,6 +19,7 @@ class LinUCBController:
         self.name = f"{kind}_a{alpha}" + ("" if use_context else "_noctx") + ("_dev" if use_device else "")
 
     def features(self, context):
+        bw = context.get("bw_mbps") or 50.0
         x = []
         if self.use_context: x.append(1.0 / bw)
         if self.use_device:  x.append(context.get("slowdown") or 1.0)
