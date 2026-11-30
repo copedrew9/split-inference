@@ -14,7 +14,7 @@ with every core busy, and reports the slowdown and the temperature rise. Then:
     experiments/traces/flat_device.csv.
   * Picks the thermal rule's thresholds between the idle and loaded
     temperatures. Written to experiments/thermal_thresholds.json.
-  * Prints GO, or NO-GO with the reason.
+  * Prints GO (exit code 0), or NO-GO with the reason (exit code 2).
 
 Commit both files afterwards so the runs are reproducible.
 """
@@ -153,6 +153,7 @@ def main():
               "That's a result too (temperature lags the slowdown); keep it in the line-up.")
 
     print("\n" + ("GO" if not problems else "NO-GO: " + " ".join(problems)))
+    sys.exit(0 if not problems else 2)          # overnight.sh skips E4/E5 on NO-GO
 
 
 if __name__ == "__main__":
