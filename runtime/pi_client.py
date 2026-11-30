@@ -24,7 +24,7 @@ args = ap.parse_args()
 
 FIELDS = ["t_wall", "run_id", "controller", "trace", "i", "image", "label",
           "k", "pred", "correct", "ok", "bytes_sent",
-          "pi_ms", "server_ms", "transfer_ms", "total_ms", "bw_est_mbps","cpu_temp_c", "cpu_mhz", "slowdown"]
+          "pi_ms", "server_ms", "transfer_ms", "total_ms", "bw_est_mbps","cpu_temp_c", "cpu_mhz", "slowdown_est"]
 TEMP_FILE = Path("/sys/class/thermal/thermal_zone0/temp")               # millidegrees C
 FREQ_FILE = Path("/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq")  # kHz
 
@@ -124,7 +124,7 @@ def main():
                 "pi_ms": round(pi_ms, 3), "server_ms": round(server_ms, 3),
                 "transfer_ms": round(transfer_ms, 3), "total_ms": round(total_ms, 3),
                 "bw_est_mbps": round(bandwidth_estimation, 3) if bandwidth_estimation else "",
-                "cpu_temp_c": cpu_temp, "cpu_mhz": read_sys(FREQ_FILE), "slowdown": context["slowdown"]
+                "cpu_temp_c": cpu_temp, "cpu_mhz": read_sys(FREQ_FILE), "slowdown_est": context["slowdown"]
             })
             f.flush()
             controller.update(k, context, total_ms)
