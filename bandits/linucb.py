@@ -3,10 +3,11 @@ from collections import deque
 
 class LinUCBController:
 
-    def __init__(self, n_arms=6, alpha=0.5, lam=1.0, seed=0, gamma=0.995, discounted=False, use_context=True):
+    def __init__(self, n_arms=6, alpha=0.5, lam=1.0, seed=0, gamma=0.995, discounted=False, use_context=True, use_device=False):
         self.discounted = discounted
+        self.use_device = use_device
         self.use_context = use_context
-        self.d = 2 if use_context else 1
+        self.d = 1 + int(use_context) + int(use_device)
         self.gamma = gamma
         self.n_arms = n_arms
         self.alpha = alpha
@@ -14,14 +15,15 @@ class LinUCBController:
         self.A = [self.lam*np.eye(self.d) for _ in range(self.n_arms)]
         self.b = [np.zeros(self.d) for _ in range(self.n_arms)]
         self.rng = np.random.default_rng(seed)
-        kind = f"dlinucb_g{gamma}" if discounted else "linucb"
-        self.name = f"{kind}_a{alpha}" + ("" if use_context else "_noctx")
+        kind = f"dlinucb_g{gamma}" if discounted else "linucb" + ("_dev" if use_device else "")
+        self.name = f"{kind}_a{alpha}" + ("" if use_context else "_noctx") + ("_dev" if use_device else "")
 
     def features(self, context):
-        bw = context.get("bw_mbps") or 50.0 
-        if self.use_context:
-            return np.array([1.0 / bw, 1.0])     
-        return np.array([1.0])
+        x = []
+        if self.use_context: x.append(1.0 / bw)
+        if self.use_device:  x.append(context.get("slowdown") or 1.0)
+        x.append(1.0)
+        return np.array(x)
     
     def choose(self, context):
         x = self.features(context)
