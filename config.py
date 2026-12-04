@@ -3,9 +3,9 @@
 
 
 # Network addresses for the laptop and Raspberry Pi, including Tailscale, local network, and Ethernet addresses. The LAPTOPADDR and PIADDR are set to the Ethernet addresses for direct communication between the devices.
-TAILSCALEADDRS = ("100.116.86.118", "100.108.147.83")
-NETWORKADDRS   = ("192.168.1.56",   "192.168.1.58")     # home Wi-Fi; can change
-ETHERNETADDRS  = ("192.168.77.1",   "192.168.77.2")
+TAILSCALEADDRS = ("0.0.0.0", "0.0.0.0")
+NETWORKADDRS   = ("0.0.0.0", "0.0.0.0")     # home Wi-Fi; can change
+ETHERNETADDRS  = ("0.0.0.0", "0.0.0.0")
 
 LAPTOPADDR, PIADDR = ETHERNETADDRS # can be swapped out to test other network interfaces (did not test in practice, but should work)
 
