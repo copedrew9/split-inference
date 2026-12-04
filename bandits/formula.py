@@ -1,3 +1,7 @@
+# formula.py -- the non-learning baseline controller
+# AI-assisted code generation for this non-researched baseline controller - this is a controller developed as
+# a baseline for comparison with the LinUCB controller, and it does not involve any learning or adaptation to the environment.
+
 """Formula planner: the non-learning baseline.
 
 Plugs the latest bandwidth estimate into the validated latency model and picks

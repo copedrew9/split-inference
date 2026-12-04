@@ -1,3 +1,6 @@
+# run_queue.py -- run an experiment's whole controller line-up on the Pi, unattended
+# AI-assisted code generation for this non-researched run queue code
+
 """Run an experiment's whole controller line-up on the Pi, unattended.
 
 For every seed and controller: start shape.py with the experiment's trace,

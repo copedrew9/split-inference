@@ -1,3 +1,7 @@
+# smoke_device.py -- quick check that the new controllers run on the Pi, before a long unattended night
+# AI-assisted code generation for this non-researched smoke test code - ensures that the new controllers run correctly on the Raspberry Pi before starting a long unattended experiment
+
+
 """Quick check that the new controllers run on the Pi, before a long unattended night. ~1 minute.
 
 Runs pi_client for 12 s each as linucb_dev, formula_dev and thermal, and

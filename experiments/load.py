@@ -1,3 +1,6 @@
+# load.py -- put background CPU load on the Pi on a schedule, for E4/E5
+# AI-assisted code generation for this non-researched load code
+
 """Put background CPU load on the Pi on a schedule: the compute version of shape.py.
 
 A trace file says how many cores to keep busy from each time on:

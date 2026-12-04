@@ -1,3 +1,6 @@
+# configs.py -- the controller line-up for each experiment, shared by the simulator and the queue
+# AI-assisted code generation for this non-researched configuration code
+
 """The controller line-up for each experiment, shared by the simulator and the queue.
 
 Tune ALPHA, GAMMA and WINDOW in the simulator on the stable trace (e1) only,

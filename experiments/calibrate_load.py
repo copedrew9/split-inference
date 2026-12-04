@@ -1,3 +1,6 @@
+# calibrate_load.py -- measure what background load does to the Pi, then set up E4/E5 to match
+# AI-assisted code generation for this non-researched calibration code
+
 """Measure what background load does to the Pi, then set up E4/E5 to match. About 2.5 minutes.
 
 Run on the Pi from the repo root, with laptop_server running and nothing else

@@ -1,3 +1,7 @@
+# shape.py -- replay a bandwidth trace on the Pi's Ethernet port with tc netem
+# AI-assisted code generation for this non-researched shaping code - helps automate the network shaping process
+
+
 """Replay a bandwidth trace on the Pi's Ethernet port with tc netem.
 
 Runs on the Pi, alongside runtime.pi_client, and never talks to it. It changes

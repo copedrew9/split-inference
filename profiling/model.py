@@ -1,3 +1,7 @@
+# model.py -- the latency model, as importable code
+# AI-assisted code generation for this non-researched latency model code - provides a LatencyModel class for use in the formula planner and simulator
+
+
 """The latency model, as importable code.
 
 Shared by the formula planner (bandits/formula.py) and the simulator

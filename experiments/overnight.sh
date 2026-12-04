@@ -1,3 +1,6 @@
+# overnight.sh -- run E3, E4 and E5 on the Pi, overnight
+# AI generated bash script for running E3, E4, and E5 experiments on the Raspberry Pi overnight. This script automates the process of running these experiments in sequence, ensuring that any existing run queues are completed before starting new ones, and handling calibration and smoke tests to ensure the system is ready for the experiments.
+
 #!/usr/bin/env bash
 # The whole night on the Pi: E3, then E4 and E5. Start it inside tmux:
 #
@@ -15,6 +18,7 @@
 # Watch it until step 4 prints GO, then you can leave it. If the smoke test or the
 # calibration fails, E3 still runs, but E4/E5 are skipped. Everything is logged to
 # experiments/logs/overnight.log.
+
 set -u
 cd "$(dirname "$0")/.." || exit 1
 if [ -f .venv/bin/activate ]; then source .venv/bin/activate; fi

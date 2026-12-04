@@ -1,3 +1,6 @@
+# registry.py -- one place that turns command-line flags into a controller object
+# AI-assisted code generation for this non-researched controller registry code
+
 """One place that turns command-line flags into a controller object.
 
 Used by runtime/pi_client.py, experiments/simulate.py and (through pi_client)

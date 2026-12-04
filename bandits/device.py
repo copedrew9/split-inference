@@ -1,3 +1,8 @@
+# device.py
+# This file implements the device-side context for the split inference system, which runs on the Raspberry Pi and monitors the compute performance and temperature of the device. 
+
+# NOTE: Helper file - AI-assisted code generation
+
 """Device-side context: how fast the Pi is computing right now, and a temperature rule.
 
 ComputeMonitor is the compute counterpart of the bandwidth estimate in

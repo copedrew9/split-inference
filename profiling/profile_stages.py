@@ -1,3 +1,7 @@
+# profile_stages.py -- profile ResNet-18 stage by stage on this machine
+# AI-assisted code generation for this non-researched profiling code - profiles the ResNet-18 model stage by stage on the Raspberry Pi and laptop, generating CSV files for later analysis and simulation.
+
+
 """Profile ResNet-18 stage by stage on this machine.
 
 Run the same script on both machines, from the repo root with the venv active:

@@ -1,3 +1,6 @@
+# demo.py -- watch a controller fall into the stale-context trap, live
+# AI-assisted code generation for this non-researched demo code - this is a demonstration of the controller's behavior in a live setting, showing how it can get trapped 
+
 """In-class demo: watch a controller fall into the stale-context trap, live. About 2 minutes.
 
 Run on the Pi from the repo root, with laptop_server running on the laptop, right after

@@ -1,3 +1,6 @@
+# metrics.py -- metrics for comparing controllers such as LinUCB, Fixed, and the thermal rule
+# AI-assisted code generation for this non-researched measuring code
+
 """Metrics for comparing controllers. Used by the simulator now, and by the real analysis later.
 
 Works on plain sequences of per-request latencies (ms), so it doesn't care

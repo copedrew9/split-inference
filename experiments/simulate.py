@@ -1,3 +1,7 @@
+# simulate.py -- offline simulator: try the controllers against the validated latency model
+# AI-assisted code generation for this non-researched simulator code - simulates the behavior of the controllers offline
+
+
 """Offline simulator: try the controllers against the validated latency model.
 
 No Pi, no network. Each simulated request costs what the latency model

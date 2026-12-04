@@ -1,3 +1,6 @@
+# analyze.py -- turn the E1, E2 and E3 logs into results tables and figures
+# AI-assisted code generation for this non-essential logging code
+
 """Turn the E1, E2 and E3 logs into results tables and figures.
 
 From the repo root (laptop, needs pandas and matplotlib):

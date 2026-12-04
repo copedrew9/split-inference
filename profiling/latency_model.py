@@ -1,3 +1,7 @@
+# latency_model.py -- combine the Pi and laptop profiles into the latency model
+# AI-assisted code generation for this non-researched latency model code - combines the profiling results from the Raspberry Pi and the laptop to create a latency model that can be used for simulation and analysis.
+
+
 """Combine the Pi and laptop profiles into the latency model.
 
     L(k) = T_pi(blocks 1..k) + quantize time at k + bytes_sent(k) / bandwidth + RTT + T_server(blocks k+1..N)

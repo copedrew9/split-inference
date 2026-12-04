@@ -11,12 +11,13 @@ import argparse
 import config
 from pathlib import Path
 
+# Argument parser for command-line options, allowing the user to specify the number of requests, output file, duration, run ID, bandwidth trace, and controller parameters
 ap = argparse.ArgumentParser()
-ap.add_argument("--requests", type=int, default=200, help="images to send (default 200)")
-ap.add_argument("--out", default="experiments/logs/test.csv", help="where to write the log")
-ap.add_argument("--duration", type=float, default=None, help="stop after this many seconds")
-ap.add_argument("--run-id", default="test", help="label for this run, e.g. e2_linucb_run1")
-ap.add_argument("--trace", default="none", help="bandwidth trace in use: none, stable, step_drop")
+ap.add_argument("--requests", type=int, default=200, help="images to send (default 200)")               # Request count for the number of images to send to the server for inference (default 200)
+ap.add_argument("--out", default="experiments/logs/test.csv", help="where to write the log")            # Output file path for logging the results of the inference requests (default "experiments/logs/test.csv") 
+ap.add_argument("--duration", type=float, default=None, help="stop after this many seconds")            # Duration in seconds for how long to run the inference requests before stopping (default None, meaning it will run for the specified number of requests)
+ap.add_argument("--run-id", default="test", help="label for this run, e.g. e2_linucb_run1")             # Run ID label for identifying the specific run of the inference requests (default "test")
+ap.add_argument("--trace", default="none", help="bandwidth trace in use: none, stable, step_drop")      # Bandwidth trace option for simulating different network conditions during the inference requests (default "none", meaning no specific trace is used)
 add_controller_args(ap)
 args = ap.parse_args()
 
